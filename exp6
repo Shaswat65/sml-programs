@@ -1,0 +1,10 @@
+import pandas as pd 
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer 
+docs = [    "The football team won the championship after a thrilling match.",   
+            "Cricket players train hard to improve their batting and bowling skills.",    
+            "The government announced new economic reforms to boost employment.",   
+            "Elections are crucial for maintaining democracy in a country.", ] 
+for vec in [CountVectorizer(stop_words='english'), TfidfVectorizer(stop_words='english')]:    
+  X = vec.fit_transform(docs)    
+  print(vec)    
+  print(pd.DataFrame(X.toarray(), columns=vec.get_feature_names_out()).round(2))
