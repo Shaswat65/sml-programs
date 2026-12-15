@@ -1,0 +1,12 @@
+import pandas as pd 
+import seaborn as sns 
+import matplotlib.pyplot as plt 
+df = pd.read_csv("smartphones - smartphones.csv") 
+print(df.head()) 
+df["price"] = df["price"].str.replace("₹", "").str.replace(",", "").astype(float) 
+df["battery"] = df["battery"].str.extract(r"(\d+)\s*mAh").astype(float) 
+df["display"] = df["display"].str.extract(r"([\d.]+)\s*inches").astype(float) 
+data = df[["price", "battery", "display"]].dropna() 
+print(data.corr()) 
+sns.heatmap(data.corr(), annot=True, cmap="Blues")
+plt.show()
