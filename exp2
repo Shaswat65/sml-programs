@@ -1,0 +1,17 @@
+import pandas as pd 
+import seaborn as sns 
+import matplotlib.pyplot as plt 
+df = pd.read_csv("Housing_2prg.csv") 
+print(df.head()) 
+print(df.describe()) 
+sns.histplot(df['price'], kde=True) 
+plt.show() 
+sns.scatterplot(x='area', y='price', hue='furnishingstatus', data=df) 
+plt.show() 
+for col in ['bedrooms', 'bathrooms', 'parking']:
+  sns.boxplot(x=col, y='price', data=df)    
+plt.show() 
+sns.barplot(x='furnishingstatus', y='price', data=df) 
+plt.show() 
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap='coolwarm') 
+plt.show()
