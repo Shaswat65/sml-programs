@@ -1,0 +1,15 @@
+import numpy as np 
+import matplotlib.pyplot as plt 
+np.random.seed(0) 
+X = np.linspace(-4, 4, 25) 
+y_true = 0.5 * X**2 + X + 2 
+y = y_true + np.random.normal(0, 1.5, 25) 
+for i, d in enumerate([1, 2, 5, 10, 15, 20], 1):   
+  y_pred = np.polyval(np.polyfit(X, y, d), X)  
+  mse = np.mean((y - y_pred) ** 2)  
+  plt.subplot(2, 3, i)  
+  plt.scatter(X, y, color='gray')  
+  plt.plot(X, y_true, 'g') 
+  plt.plot(X, y_pred, 'r')
+  plt.title(f"Degree {d} | MSE {mse:.2f}")
+plt.show()
