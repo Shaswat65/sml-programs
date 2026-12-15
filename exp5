@@ -1,0 +1,21 @@
+import pandas as pd 
+import numpy as np 
+df = pd.read_csv("train.csv") 
+df["Title"] = df["Name"].str.extract(r" ([A-Za-z]+)\.") 
+df["Cabin"] = df["Cabin"].astype(str).str[0] 
+df["Embarked"] = df["Embarked"].fillna("S") 
+df["Age"] = df["Age"].fillna(df["Age"].median()) 
+df["AgeBin"] = pd.cut(df["Age"], [0, 12, 18, 35, 60, 80]) 
+df["FareBin"] = pd.qcut(df["Fare"], 4) 
+def woe(feature):    
+  t = pd.crosstab(df[feature], df["Survived"])    
+  good = t[1] / t[1].sum()        
+  bad = t[0] / t[0].sum()          
+  w = np.log((good + 1e-5) / (bad + 1e-5))    
+  iv = ((good - bad) * w).sum()    
+  return w, iv 
+for f in ["Pclass", "Sex", "Embarked", "Title", "Cabin", "AgeBin", "FareBin", "SibSp", "Parch"]:    
+  w, iv = woe(f)    
+  df[f + "_WOE"] = df[f].map(w)   
+  print(f, "IV =", round(iv, 3))
+print(df.filter(like="_WOE").head())
