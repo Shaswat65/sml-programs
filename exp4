@@ -1,0 +1,12 @@
+import numpy as np 
+import matplotlib.pyplot as plt
+np.random.seed(42) 
+steps = np.random.lognormal(mean=7, sigma=0.5, size=10000)
+means = [np.random.choice(steps, 50).mean() for i in range(10)] 
+print("Sample means:", means) 
+plt.hist(means, bins=5, edgecolor='black') 
+plt.title("Distribution of Sample Means") 
+plt.show() 
+plt.hist(steps, bins=50, edgecolor='black') 
+plt.title("Daily Steps (Right-Skewed)")
+plt.show()
