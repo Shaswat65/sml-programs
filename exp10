@@ -1,0 +1,20 @@
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_diabetes 
+from sklearn.model_selection import train_test_split 
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import Ridge, Lasso
+from sklearn.metrics import r2_score, mean_squared_error 
+X, y = load_diabetes(return_X_y=True) 
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+sc = StandardScaler().fit(X_train) 
+X_train, X_test = sc.transform(X_train), sc.transform(X_test) 
+for alpha in [1, 10]:   
+  for model in [Ridge(alpha=alpha), Lasso(alpha=alpha)]:    
+    pred = model.fit(X_train, y_train).predict(X_test)      
+    print("=====", model, "=====")    
+    print("R2:", r2_score(y_test, pred), "MSE:", mean_squared_error(y_test, pred))      
+    print("Coefficients:", model.coef_.round(2))     
+    plt.plot(model.coef_, 'o-', label=str(model)) 
+  plt.axhline(0, color='gray', linestyle='--')  
+  plt.legend() 
+  plt.show()
